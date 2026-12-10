@@ -1,38 +1,47 @@
-# Yellow robot: estado del proyecto
+# Yellow robot: project status
 
-Cuadrúpedo impreso en 3D basado en el [OpenQuad V2 de elpimous](https://github.com/elpimous/yellow_robot), con el software de control de spot_mini_mini. Lo monté en 2020 y lo retomé en diciembre de 2026.
+A 3D-printed quadruped based on [elpimous's OpenQuad V2](https://github.com/elpimous/yellow_robot), running the spot_mini_mini control software. I built it in 2020 and picked it up again in December 2026.
 
-![El robot sobre el soporte de pruebas](img/robot-en-soporte-lado.jpg)
+## December 2026: walking in the air
 
-## Estado actual (10 de diciembre de 2026)
+<video controls muted playsinline preload="metadata" width="320" poster="img/air-walk-poster.jpg">
+  <source src="video/air-walk-2026-12-10.mp4" type="video/mp4">
+  <a href="video/air-walk-2026-12-10.mp4">Video: the robot walking in the air on its stand</a>
+</video>
 
-| Qué | Estado |
+*10 December 2026. First run in six years, on a stand, with the updated code and the v4 leg dimensions.*
+
+## November 2020: where the project stopped
+
+<iframe width="560" height="315" style="max-width:100%" src="https://www.youtube-nocookie.com/embed/OqXJarZeiE4" title="Yellow robot, November 2020" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+*The robot stands, but tips forward as soon as it starts to walk. [Watch on YouTube](https://www.youtube.com/watch?v=OqXJarZeiE4).*
+
+## Current status (10 December 2026)
+
+| What | Status |
 |---|---|
-| Raspberry Pi, Teensy, servos y batería | Funcionan después de seis años parados |
-| Código de la Pi | Actualizado a la última versión del repo, con las medidas de las patas v4 |
-| Ponerse de pie | Funciona |
-| Marcha en el aire (robot sobre soporte) | Funciona: trote, avanza hacia delante |
-| Marcha en el suelo | **Pendiente de probar** |
-| Mando de PS3 | Emparejado, pero sin batería; pendiente de cargar |
-| Simulación (URDF) | Tiene tres fallos conocidos, sin corregir |
+| Raspberry Pi, Teensy, servos and battery | Working after six years in storage |
+| Code on the Pi | Updated to the latest version of this repo, with the v4 leg dimensions |
+| Standing up | Works |
+| Walking in the air (robot on a stand) | Works: trot gait, moves forward |
+| Walking on the floor | **Not tested yet** |
+| PS3 controller | Paired, but its battery was flat; needs charging |
+| Simulation (URDF) | Three known faults, not fixed |
 
-El problema que dejó el proyecto parado en 2020 era que el robot se iba de morros al empezar a andar. La prueba en el suelo dirá si las medidas corregidas lo arreglan.
+The problem that stopped the project in 2020 was the robot tipping forward when it started to walk. The floor test will show whether the corrected dimensions fix it.
 
-## Siguiente paso
+## Next step
 
-1. Cargar la batería del robot y el mando.
-2. Prueba en el suelo, sujetando el robot del asa y con pasos cortos.
-3. Si se inclina hacia delante, ajustar `com_offset` en `spot_params.yaml`, empezando por `-0.02`.
+1. Charge the robot battery and the controller.
+2. Floor test, holding the robot by its handle and taking short steps.
+3. If it leans forward, adjust `com_offset` in `spot_params.yaml`, starting with `-0.02`.
 
-## Diario
+## Log
 
-- [10 de diciembre de 2026: vuelta al proyecto y primeros pasos en el aire](diario/2026-12-10.md)
+- [10 December 2026: back to the project and first steps in the air](log/2026-12-10.md)
 
-## Referencia rápida
+## Quick reference
 
-- [El robot: piezas, electrónica y cableado](hardware.md)
-- [Cómo arrancarlo y moverlo](arranque.md)
-
-## Vídeos
-
-- [Noviembre de 2020: el robot de pie y cayéndose al andar](https://www.youtube.com/watch?v=OqXJarZeiE4)
+- [The robot: parts, electronics and wiring](hardware.md)
+- [How to start it and move it](startup.md)

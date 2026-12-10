@@ -1,115 +1,117 @@
-# El robot: piezas, electrónica y cableado
+# The robot: parts, electronics and wiring
 
-[Volver al inicio](index.md)
+[Back to home](index.md)
 
-## Qué versión es
+![The robot on its test stand](img/robot-on-stand-side.jpg)
 
-- **Cuerpo**: OpenQuad v2 (tapas, placas, plataformas y asa).
-- **Patas**: v4. El muslo son dos mitades que abrazan la tibia, y los pies son de silicona moldeada sobre la punta de la tibia.
-- **Delante y detrás**: la parte delantera es el extremo negro, con los pies amarillos. La tapa amarilla es la parte trasera, con los pies grises.
+## Which version it is
 
-![Siluetas de las piezas de pata v2 y v4](img/piezas-patas-v2-v4.jpg)
+- **Body**: OpenQuad v2 (covers, plates, platforms and handle).
+- **Legs**: v4. The thigh is two halves that clamp the shin, and the feet are silicone moulded onto the tip of the shin.
+- **Front and rear**: the front is the black end, with the yellow feet. The yellow cover is the rear, with the grey feet.
 
-*Las piezas de pata v2 (izquierda) y v4 (derecha), dibujadas a partir de los STL del repo. Las del robot son las v4.*
+![Outlines of the v2 and v4 leg parts](img/leg-parts-v2-v4.jpg)
 
-## Piezas impresas
+*The v2 leg parts (left) and v4 leg parts (right), drawn from the STL files in this repo. The robot has the v4 ones.*
 
-**Cuerpo (v2)**
+## Printed parts
 
-| Pieza | Fichero | Cantidad |
+**Body (v2)**
+
+| Part | File | Quantity |
 |---|---|---|
-| Tapa delantera | `front_cover_v2` | 1 |
-| Tapa trasera | `back_cover_v2` | 1 |
-| Tapa superior | `top_cover_v2` | 1 |
-| Tapa inferior | `bottom_cover_v2` o sus dos mitades | 1 o 2 |
-| Asa | `handle_v2` | 1 |
-| Placas delanteras, interior y exterior | `front_in_plate_v2`, `front_out_plate_v2` | 2 |
-| Placas traseras, interior y exterior | `back_in_plate_v2`, `back_out_plate_v2` | 2 |
-| Plataformas laterales | `plateform_left_side_v2_rescaled`, `plateform_right_side_v2_rescaled` | 2 |
-| Soporte de la Raspberry Pi | `RPI4+Mano_board_plateform_v2` | 1 |
+| Front cover | `front_cover_v2` | 1 |
+| Back cover | `back_cover_v2` | 1 |
+| Top cover | `top_cover_v2` | 1 |
+| Bottom cover | `bottom_cover_v2` or its two halves | 1 or 2 |
+| Handle | `handle_v2` | 1 |
+| Front plates, inner and outer | `front_in_plate_v2`, `front_out_plate_v2` | 2 |
+| Back plates, inner and outer | `back_in_plate_v2`, `back_out_plate_v2` | 2 |
+| Side platforms | `plateform_left_side_v2_rescaled`, `plateform_right_side_v2_rescaled` | 2 |
+| Raspberry Pi mount | `RPI4+Mano_board_plateform_v2` | 1 |
 
-Los ficheros `_rescaled` existen porque los originales de las plataformas estaban a una escala diez veces mayor.
+The `_rescaled` files exist because the original platform files were ten times too large.
 
-**Patas (v4), cuatro en total**
+**Legs (v4), four in total**
 
-| Pieza | Fichero | Cantidad |
+| Part | File | Quantity |
 |---|---|---|
-| Cadera | `hip_v2` | 4 |
-| Muslo, dos mitades | `R_shoulder_1-2`, `R_shoulder_2-2` | 4 + 4 |
-| Tapa del muslo | `R_shoulder_cover` | 4 |
-| Tibia, dos mitades | `R_leg_1-2`, `R_leg_2-2` | 4 + 4 |
-| Poleas | `shoulder_pulley_for_V4`, `leg_pulley_for_V4` | 4 + 4 |
-| Molde de los pies (herramienta) | `foot_mold_for_V4_legs` | 3 piezas |
+| Hip | `hip_v2` | 4 |
+| Thigh, two halves | `R_shoulder_1-2`, `R_shoulder_2-2` | 4 + 4 |
+| Thigh cover | `R_shoulder_cover` | 4 |
+| Shin, two halves | `R_leg_1-2`, `R_leg_2-2` | 4 + 4 |
+| Pulleys | `shoulder_pulley_for_V4`, `leg_pulley_for_V4` | 4 + 4 |
+| Foot mould (tooling) | `foot_mold_for_V4_legs` | 3 pieces |
 
-Las piezas de las patas izquierdas se imprimen en espejo. Esta lista está reconstruida a partir de las notas de 2020 y de lo que se ve en el robot; no hay un registro de impresión.
+The left-leg parts are printed mirrored. This list was rebuilt from my 2020 notes and from what is on the robot; there is no print record.
 
-## Medidas de las patas
+## Leg dimensions
 
-Comprobadas el 10 de diciembre de 2026 sobre los STL de las piezas v4. Son las que usa `mini_ros/config/spot_params.yaml`.
+Checked on 10 December 2026 against the STL files of the v4 parts. These are the values in `mini_ros/config/spot_params.yaml`.
 
-| Parámetro | Valor | Qué es | De dónde sale |
+| Parameter | Value | What it is | Source |
 |---|---|---|---|
-| `shoulder_length` | 0.0585 m | Distancia lateral del eje de giro de la cadera al plano de la tibia | Medido en las mallas |
-| `elbow_length` | 0.119 m | Muslo, de eje a eje | Medido en el STL (119,5 mm) |
-| `wrist_length` | 0.127 m | Tibia, del eje de la rodilla al centro del pie | 123 mm hasta el tornillo del pie; el resto depende del pie de silicona |
-| `hip_x` | 0.27 m | Distancia entre ejes delanteros y traseros | Modelo del cuerpo v2 |
-| `hip_y` | 0.078 m | Separación lateral entre ejes de cadera | Modelo del cuerpo v2 |
+| `shoulder_length` | 0.0585 m | Sideways distance from the hip roll axis to the plane of the shin | Measured on the meshes |
+| `elbow_length` | 0.119 m | Thigh, axis to axis | Measured on the STL (119.5 mm) |
+| `wrist_length` | 0.127 m | Shin, from the knee axis to the centre of the foot | 123 mm to the foot screw; the rest depends on the silicone foot |
+| `hip_x` | 0.27 m | Distance between front and rear leg axes | v2 body model |
+| `hip_y` | 0.078 m | Sideways distance between hip axes | v2 body model |
 
-La tibia es la única medida con margen (unos 5 mm): conviene medirla en el robot, del eje de la rodilla al centro de la bola de silicona.
+The shin is the only dimension with some slack (about 5 mm). It should be measured on the robot, from the knee axis to the centre of the silicone ball.
 
-## Electrónica
+## Electronics
 
-- Raspberry Pi 3 B+ con Ubuntu 18.04 y ROS Melodic.
-- Placa controladora "Spot Micro Controller" revisión R4, con una Teensy encima.
-- 12 servos DS3218MG de 270°.
-- Batería LiPo de 2 celdas (7,4 V) y 6000 mAh.
-- Regulador YEP 20A SBEC para los servos.
-- Placa de distribución Matek V3.1, con salida de 5 V para la Pi y la controladora.
-- Adaptador Bluetooth USB Belkin, para el mando de PS3.
+- Raspberry Pi 3 B+ with Ubuntu 18.04 and ROS Melodic.
+- "Spot Micro Controller" board, revision R4, with a Teensy on top.
+- 12 DS3218MG 270° servos.
+- 2-cell LiPo battery (7.4 V), 6000 mAh.
+- YEP 20A SBEC regulator for the servos.
+- Matek V3.1 power distribution board, with a 5 V output for the Pi and the controller board.
+- Belkin USB Bluetooth adapter, for the PS3 controller.
 
-![Vista superior de la electrónica](img/electronica-vista-superior.jpg)
+![Top view of the electronics](img/electronics-top-view.jpg)
 
-*De arriba abajo: la Matek, la Raspberry Pi y la placa controladora con la Teensy. El regulador de los servos está en primer plano.*
+*From top to bottom: the Matek board, the Raspberry Pi and the controller board with the Teensy. The servo regulator is in the foreground.*
 
-## Alimentación
+## Power
 
-La batería alimenta dos ramas separadas:
+The battery feeds two separate branches:
 
-| Rama | Regulador | Alimenta |
+| Branch | Regulator | Powers |
 |---|---|---|
-| Servos | YEP 20A SBEC | Los 12 servos, por la entrada `SERVO POWER IN` de la controladora |
-| Electrónica | Matek V3.1, salida de 5 V | La controladora (entrada `5V IN`) y la Pi (por micro-USB) |
+| Servos | YEP 20A SBEC | The 12 servos, through the `SERVO POWER IN` input of the controller board |
+| Electronics | Matek V3.1, 5 V output | The controller board (`5V IN` input) and the Pi (through micro-USB) |
 
-![Regulador de los servos](img/sbec-yep-20a.jpg)
+![Servo regulator](img/sbec-yep-20a.jpg)
 
-El SBEC tiene la tensión de salida seleccionable con un puente: 5.0, 5.5, 6.0, 7.0 o 9.0 V. Los servos admiten 6,8 V como máximo, así que el puente tiene que estar en 6.0 o menos. **Pendiente de confirmar** midiendo la salida con un polímetro.
+The SBEC output voltage is selected with a jumper: 5.0, 5.5, 6.0, 7.0 or 9.0 V. The servos take 6.8 V at most, so the jumper must be at 6.0 or lower. **Still to be confirmed** by measuring the output with a multimeter.
 
-![Placa de distribución Matek](img/matek-pdb.jpg)
+![Matek power distribution board](img/matek-pdb.jpg)
 
-## Conexión entre la Pi y la controladora
+## Connection between the Pi and the controller board
 
-| Raspberry Pi | Controladora | Cable |
+| Raspberry Pi | Controller board | Wire |
 |---|---|---|
-| Pin 8 (TX) | `SERIAL RX` | Azul o verde |
-| Pin 10 (RX) | `SERIAL TX` | Azul o verde |
-| Pin 4 (5 V) | `SWITCH on/off` | Rojo |
+| Pin 8 (TX) | `SERIAL RX` | Blue or green |
+| Pin 10 (RX) | `SERIAL TX` | Blue or green |
+| Pin 4 (5 V) | `SWITCH on/off` | Red |
 
-- La comunicación es por puerto serie (`/dev/ttyS0` a 500000 baudios). El USB de la Teensy solo se usa para grabarle el firmware.
-- No hay cable de masa entre las dos placas: la comparten a través de la Matek.
-- El conector `SWITCH on/off` está pensado para un pulsador de encendido. Como el robot no lo tiene, el cable rojo a 5 V hace de pulsador siempre apretado y la controladora se enciende al conectar la batería.
+- Communication is over the serial port (`/dev/ttyS0` at 500000 baud). The Teensy's USB port is only used to flash its firmware.
+- There is no ground wire between the two boards: they share ground through the Matek board.
+- The `SWITCH on/off` connector is meant for a power push-button. The robot has none, so the red wire to 5 V acts as a button that is always pressed, and the controller board turns on when the battery is connected.
 
-![Conectores SWITCH y SERIAL de la controladora](img/conectores-switch-serial.jpg)
+![SWITCH and SERIAL connectors on the controller board](img/switch-serial-connectors.jpg)
 
-![Cableado de la placa controladora](img/placa-controladora-cableado.jpg)
+![Wiring of the controller board](img/controller-board-wiring.jpg)
 
-## Batería
+## Battery
 
-| Tensión por celda | Total | Qué hacer |
+| Voltage per cell | Total | What to do |
 |---|---|---|
-| 4,20 V | 8,4 V | Llena |
-| 3,8 V | 7,6 V | Nivel para guardarla |
-| 3,5 V | 7,0 V | Parar y recargar |
-| Menos de 3,0 V | Menos de 6,0 V | Dañada, no recargar |
+| 4.20 V | 8.4 V | Full |
+| 3.8 V | 7.6 V | Storage level |
+| 3.5 V | 7.0 V | Stop and recharge |
+| Below 3.0 V | Below 6.0 V | Damaged, do not recharge |
 
-- Se carga con un Turnigy E3 por el conector blanco de balanceo, en la ranura de 2 celdas. Tarda entre 3 y 4 horas desde media carga.
-- El 10 de diciembre de 2026 marcaba 3,74 V y 3,79 V por celda después de seis años guardada.
+- It is charged with a Turnigy E3 through the white balance connector, in the 2-cell slot. From half charge it takes 3 to 4 hours.
+- On 10 December 2026 it read 3.74 V and 3.79 V per cell after six years in storage.
