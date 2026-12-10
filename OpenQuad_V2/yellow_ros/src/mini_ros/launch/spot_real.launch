@@ -14,14 +14,14 @@
  <!-- Teleop Node -->
  <node name="spot_teleop" pkg="mini_ros" type="teleop_node" output="screen">
   <param name="frequency" value="200.0" type="double"/>
-  <param name="axis_linear_x" value="4" type="int"/>
-  <param name="axis_linear_y" value="3" type="int"/>
+  <param name="axis_linear_x" value="3" type="int"/>
+  <param name="axis_linear_y" value="2" type="int"/>
   <param name="axis_linear_z" value="1" type="int"/>
   <param name="axis_angular" value="0" type="int"/>
   <param name="scale_linear" value="1.0" type="double"/>
   <param name="scale_angular" value="1.0" type="double"/>
-  <param name="button_switch" value="0" type="int"/>
-  <param name="button_estop" value="1" type="int"/>
+  <param name="button_switch" value="14" type="int"/>
+  <param name="button_estop" value="13" type="int"/>
 </node>
 
 <!-- Policy Node -->
