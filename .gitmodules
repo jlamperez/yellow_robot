@@ -1,0 +1,6 @@
+[submodule "OpenQuad_V2/yellow_ros/src/HC-SR04-sensors"]
+	path = OpenQuad_V2/yellow_ros/src/HC-SR04-sensors
+	url = https://github.com/engcang/HC-SR04-UltraSonicSensor-ROS-RaspberryPi.git
+[submodule "OpenQuad_V2/yellow_ros/src/myahrs_driver"]
+	path = OpenQuad_V2/yellow_ros/src/myahrs_driver
+	url = https://github.com/robotpilot/myahrs_driver.git
