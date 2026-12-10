@@ -4,7 +4,9 @@ A 3D-printed, twelve-servo quadruped: an [OpenQuad V2](https://github.com/elpimo
 
 Built in 2020, shelved when it kept tipping forward as it started to walk, and picked up again in December 2026.
 
-[![The robot on its test stand](docs/img/robot-on-stand-side.jpg)](https://jlamperez.github.io/yellow_robot/)
+<p align="center">
+  <a href="https://jlamperez.github.io/yellow_robot/"><img src="docs/img/robot-on-stand-readme.jpg" alt="The robot on its test stand" width="520"></a>
+</p>
 
 **Project site, with videos and the build log: <https://jlamperez.github.io/yellow_robot/>**
 
