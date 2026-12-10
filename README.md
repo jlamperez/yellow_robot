@@ -1,153 +1,73 @@
-# yellow_robot
-------------------
+# Yellow robot
 
-	A quadruped robot, inspired from OpenQuadrupeder/microspotAi robot
-	https://gitlab.com/custom_robots/spotmicroai/website
+A 3D-printed, twelve-servo quadruped: an [OpenQuad V2](https://github.com/elpimous/yellow_robot) body with v4 legs, driven by the [spot_mini_mini](https://github.com/moribots/spot_mini_mini) control software on a Raspberry Pi and a Teensy.
 
-	forum : https://app.slack.com/client/TLWGGB71C/CMN94UF0F
+Built in 2020, shelved when it kept tipping forward as it started to walk, and picked up again in December 2026.
 
-------------------
+[![The robot on its test stand](docs/img/robot-on-stand-side.jpg)](https://jlamperez.github.io/yellow_robot/)
 
-# PAY ATTENTION !! THE ROBOT HAS NOT BEEN TESTED FOR NOW, WITH WALK CYCLE
+**Project site, with videos and the build log: <https://jlamperez.github.io/yellow_robot/>**
 
-------------------
-------------------
+## Status
 
-# There is 2 versions for legs : V2 or V4 #TODO
-# V2 : 250 grs, BELTS GT2 2m 2 mm pitch 6 mm
-# V4 : 320 grs, BELTS REELY XL 65 teeth, 330mm, 9.5mm  and M4/M5 laiton inserts
+As of 10 December 2026:
 
-------------------
+| | |
+|---|---|
+| Raspberry Pi, Teensy, servos, battery | Working |
+| Standing up | Working |
+| Trot gait in the air, on a stand | Working |
+| Walking on the floor | Not tested yet |
+| PS3 controller | Paired, not yet driven |
+| pybullet simulation | 3 known URDF faults |
 
-### To-Do List
+The [project site](https://jlamperez.github.io/yellow_robot/) has the current status and the next steps.
 
-- [x] *Hardware* // Teensy firmware, from Maurice Rahme, https://github.com/moribots/spot_mini_mini/tree/spot/spot_real/Control/Teensy,
+## Hardware
 
-- [x] *Builds*   // modify legs : add a belt tensionner,
-- [x] *Builds*   // modify upper legs : simulate a DLDC motors,
-- [x] *Builds*   // modify legs : add a belt tensionner,
-- [x] *Builds*   // add a handle,
-- [ ] *Builds*   // add bottom cover metal patchs, for dock station charge,
+- Raspberry Pi 3 B+ (Ubuntu 18.04, ROS Melodic)
+- "Spot Micro Controller" R4 carrier board by Mano Biletsky, with a Teensy
+- 12 × DS3218MG servos, belt-driven knees
+- 2S LiPo, 6000 mAh, with separate regulators for the servos and the electronics
+- PS3 controller over Bluetooth
 
-- [ ] *Software* // Myahrs+ usb IMU. Create/add the ROS Melodic package,
-- [ ] *Software* // Ultrasonic sensors (FL, FR, Back). Create the ROS Melodic package who publishs the 3 topics,
-- [ ] *Software* // D435 intel camera. Create/add the ROS Melodic package,
-- [ ] *Software* // HP Speaker. Create the ROS Melodic package, with a service,
-- [ ] *Software* // RGB leds ramps (FL and FR). Create the ROS Melodic package, with a service,
-- [ ] *Software* // back lcd screen I2C. Create the ROS Melodic package, with a service,
-- [ ] *Software* // back RPI Cam. Create the ROS Melodic package,
-- [ ] *Software* // back joystick (ADC ADS1115 I2C). Create the ROS Melodic package,
-- [x] *Software* // top cover RGB led. Create the ROS Melodic package,
-- [ ] *Software* // battery status (ADC ADS1115 I2C). Create the ROS Melodic package,
+Parts list, leg dimensions, power and wiring are on the [hardware page](https://jlamperez.github.io/yellow_robot/hardware.html). The original bill of materials (bearings, belts, servo horns) is in [`OpenQuad_V2/README.md`](OpenQuad_V2/README.md).
 
-------------------
+## Getting started
 
-SYSTEM VERSION : Ubuntu 18.04 64bits
+```
+git clone --recurse-submodules https://github.com/jlamperez/yellow_robot
+```
 
-ROS VERSION    : Ros version 1 : MELODIC
+The history holds STL files, images and trained policies, so the clone is about 500 MB. Add `--depth 1` on the Pi.
 
-------------------
+The software is a catkin workspace in `OpenQuad_V2/yellow_ros`, built with `catkin_make` on ROS Melodic. To power the robot on and move it, with the controller or from a terminal, follow the [startup page](https://jlamperez.github.io/yellow_robot/startup.html).
 
-MASTER BOARD   : RPI4B or Jetson Nano
+## Repository layout
 
-2ND BOARD      : Mano Biletsky home-made board
-                 https://github.com/mano1979
+| Path | Contents |
+|---|---|
+| `OpenQuad_V2/robot_parts/` | STL files for the body (v2) and the legs (v2 and v4) |
+| `OpenQuad_V2/yellow_ros/src/mini_ros/` | ROS package: launch files, parameters, URDF, teleop and the robot interface |
+| `OpenQuad_V2/yellow_ros/src/spotmicro/` | Kinematics, Bézier gait generator and gym environments |
+| `OpenQuad_V2/yellow_ros/src/spot_bullet/` | pybullet simulation, training scripts and trained policies |
+| `OpenQuad_V2/yellow_ros/src/spot_real/` | Teensy firmware and the Pi-side serial interface |
+| `OpenQuad_V2/yellow_ros/src/yellow_neopixels/`, `yellow_oled/` | Drivers for the LED strips and the OLED screen |
+| `docs/` | Source of the project site (GitHub Pages) |
+| `calibration_setup.md`, `OpenQuad_V2/servos_initialization_config.md` | Servo mounting and calibration |
+| `Feet_mold_for_silicon.md` | How the silicone feet are moulded |
 
-3RD BOARD      : Teensy 4.1 or 4.0
+## Roadmap
 
-------------------
+1. Floor test and PS3 driving on the current stack, then freeze it as tag `v1.0-melodic`.
+2. Clean up and restructure the repository.
+3. Port to ROS 2 Jazzy, with a reproducible environment and CI.
+4. Port the Bézier gait and kinematics as a tested library; simulate in MuJoCo.
+5. micro-ROS firmware on the Teensy and Ubuntu 24.04 on the Pi.
+6. Repeat the air and floor tests on the new stack.
 
-SERVOS         : 12 x DS3218MG 180°, or better...35Kgs
+## Credits
 
-------------------
-
-OTHERS         : 
-
-                 1 D435 intel depth camera
-
-                 3 HC04P iltrasonic sensors
-                 
-                 1 raspberrypi picam
-                 
-                 1 imu (mine : Myahrs+)
-                 
-                 1 analogic joystick
-                 
-                 1 20x40mm speaker
-                 
-                 2 Neopixels 8x
-                 
-                 1 RGB led
-                 
-                 2 x ADC ADS 1115
-                 
-                 1 tiny led screen
-                 
-                 1 5v ubec
-                 
-                 1  power switch
-
-------------------
-
-BEARINGS           :  (refs/link  may change !!)
-
-                      20 x 625.zz 5*16*5
-https://www.ebay.fr/itm/10-x-Kugellager-625-ZZ-5-16-5-mm-3D-Drucker-CNC-Modellbau/181937342662?ssPageName=STRK%3AMEBIDX%3AIT&_trksid=p2057872.m2749.l2649
-
-                       4 x 6810 2RS / 61810 2RS 50x65x7 mm
-https://www.kugellager-express.de/navi.php?kf=&ed=1&qs=6810+2RS+%2F+%26%238234%3B61810+2%26%238236%3BRS+50x65x7+mm&search=
-
-METAL SERVOS ARMS  :  (refs/link  may change !!) 
-
-                    12 x Metal Round Servo Arm 25T Disc Horns
-https://www.ebay.fr/itm/x5-Metal-Round-Servo-Arm-25T-Disc-Horns-for-MG995-MG996R-Futaba-Savox-RC-Robot/263283372008?ssPageName=STRK%3AMEBIDX%3AIT&_trksid=p2057872.m2749.l2649
-
-BELTS              :  (refs/link  may change !!)
-
-                     4 x GT2 2 m 2 mm pitch 6 mm
-https://www.ebay.fr/itm/GT2-2M-2mm-Pitch-6mm-Width-Closed-Loop-Synchronous-Timing-Belt-for-Pulley-CNC-3D/283194907394?ssPageName=STRK%3AMEBIDX%3AIT&var=585191909441&_trksid=p2057872.m2749.l2649
-
-------------------
-
-TOTAL WEIGHT :
-
-                    ~3080 Grs
-                   
-------------------
-
-SERVOS MOUNT :
-
-			 See calibration page !
-
-------------------
-
-
-![Alt text](/OpenQuad_V2/images/boxed.jpg?raw=true "Openquad_v2")
-
-![Alt text](/OpenQuad_V2/images/handle.jpg?raw=true "Openquad_v2")
-
-![Alt text](/OpenQuad_V2/images/looking.jpg?raw=true "Openquad_v2")
-
-![Alt text](/OpenQuad_V2/images/paused.jpg?raw=true "Openquad_v2")
-
-![Alt text](/OpenQuad_V2/images/stand.jpg?raw=true "Openquad_v2")
-
-![Alt text](/OpenQuad_V2/images/head.jpg?raw=true "Openquad_v2")
-
-![Alt text](/OpenQuad_V2/images/top_cover.jpg?raw=true "Openquad_v2")
-
-![Alt text](/OpenQuad_V2/images/bottom_cover.jpg?raw=true "Openquad_v2")
-
-Printer : Zortrax M200+ 3D printer.
-
-Filaments : Z-ABS+, Z-ULTRA, ABS+ Black CARBON.
-
-infill : 20%
-
-![Alt text](/OpenQuad_V2/images/zortrax_m200_plus.jpg?raw=true "Openquad_v2")
-
-------------------
-
-	Vincent FOUCAULT
-	vincentfoucault12@gmail.com
-	FRANCE
+- Mechanical design and the original repository: Vincent Foucault ([elpimous](https://github.com/elpimous/yellow_robot)), inspired by SpotMicroAI.
+- Control software: Maurice Rahme's [spot_mini_mini](https://github.com/moribots/spot_mini_mini) (MIT).
+- "Spot Micro Controller" carrier board: [Mano Biletsky](https://github.com/mano1979).
