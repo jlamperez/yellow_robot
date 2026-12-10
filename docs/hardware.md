@@ -1,7 +1,5 @@
 # The robot: parts, electronics and wiring
 
-[Back to home](index.md)
-
 ![The robot on its test stand](img/robot-on-stand-side.jpg)
 
 ## Which version it is

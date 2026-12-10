@@ -1,7 +1,5 @@
 # How to start it and move it
 
-[Back to home](index.md)
-
 ## Before powering on
 
 - For the first tests, put the robot on a stand with all four legs in the air.
