@@ -61,8 +61,9 @@ The shin is the only dimension with some slack (about 5 mm). It should be measur
 
 - Raspberry Pi 3 B+ with Ubuntu 18.04 and ROS Melodic.
 - "Spot Micro Controller" board, revision R4, with a Teensy on top.
-- 12 DS3218MG 270° servos.
+- 12 DS3218MG 270° servos (about 20 kg·cm at 6 V).
 - 2-cell LiPo battery (7.4 V), 6000 mAh.
+- Total weight with the battery: 3.05 kg, measured on a luggage scale. The servo regulator outputs 6.16 V.
 - YEP 20A SBEC regulator for the servos.
 - Matek V3.1 power distribution board, with a 5 V output for the Pi and the controller board.
 - Belkin USB Bluetooth adapter, for the PS3 controller.

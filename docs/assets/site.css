@@ -103,7 +103,7 @@ nav a.gh { border: 1px solid var(--line); }
 .videos { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); gap: 18px; margin: 36px 0 8px; align-items: start; }
 .videos figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); padding: 10px 10px 14px; }
 .videos video, .videos iframe { width: 100%; border: 0; border-radius: var(--radius); }
-.videos video { aspect-ratio: 9 / 16; object-fit: cover; }
+.videos video { aspect-ratio: 4 / 5; object-fit: cover; }
 .videos iframe { aspect-ratio: 16 / 9; height: auto; }
 .stack { display: grid; gap: 18px; }
 .videos img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 62%; border: 0; }

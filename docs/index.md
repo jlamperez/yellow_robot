@@ -3,18 +3,18 @@ title: Yellow robot
 ---
 
 <section class="hero">
-  <p class="eyebrow">Project status · 10 December 2026</p>
+  <p class="eyebrow">Project status · 12 December 2026</p>
   <h1>A 3D-printed quadruped, <span>walking again</span> after six years.</h1>
   <p class="lede">Built in 2020 on elpimous's OpenQuad V2 with the spot_mini_mini control software, then left on a shelf when it kept tipping forward. Picked up again in December 2026.</p>
 </section>
 
 <div class="videos">
   <figure>
-    <video controls muted playsinline preload="metadata" poster="img/air-walk-poster.jpg">
-      <source src="video/air-walk-2026-12-10.mp4" type="video/mp4">
-      <a href="video/air-walk-2026-12-10.mp4">Video: the robot walking in the air on its stand</a>
+    <video controls muted playsinline preload="metadata" poster="img/floor-walk-home-poster.jpg">
+      <source src="video/floor-walk-home-2026-12-12.mp4" type="video/mp4">
+      <a href="video/floor-walk-home-2026-12-12.mp4">Video: the robot walking forward on the floor</a>
     </video>
-    <figcaption><span class="tag now">December 2026</span><b>Walking in the air</b>First run in six years, on a stand, with the updated code and the v4 leg dimensions.</figcaption>
+    <figcaption><span class="tag now">December 2026</span><b>Walking on the floor</b>First steps on the ground since 2020: forward and upright, still curving to its right. <a href="log/2026-12-11.html">How it got there</a>.</figcaption>
   </figure>
   <div class="stack">
     <figure>
@@ -35,22 +35,25 @@ title: Yellow robot
   <li><b>Code on the Pi</b><span class="pill ok">Updated</span><small>Latest version of this repo, with the v4 leg dimensions.</small></li>
   <li><b>Standing up</b><span class="pill ok">Working</span></li>
   <li><b>Walking in the air</b><span class="pill ok">Working</span><small>Trot gait on a stand; the feet sweep backwards, so it moves forward.</small></li>
-  <li><b>Walking on the floor</b><span class="pill wait">Not tested yet</span><small>The test that will show whether it still tips forward.</small></li>
-  <li><b>PS3 controller</b><span class="pill wait">Needs charging</span><small>Paired with the Pi, but its battery was flat.</small></li>
+  <li><b>Walking forward on the floor</b><span class="pill ok">Working</span><small>About 60 cm in 3 seconds, upright, after tuning height, stance width and balance.</small></li>
+  <li><b>Walking straight</b><span class="pill bad">Curves right</span><small>The front-left leg moves differently from the other three; cause not found yet.</small></li>
+  <li><b>Walking backward</b><span class="pill bad">Nose-dives</span><small>The balance is tuned for going forward only.</small></li>
+  <li><b>PS3 controller</b><span class="pill wait">To retest</span><small>Works, but has not been tried with the new settings.</small></li>
   <li><b>Simulation (URDF)</b><span class="pill bad">3 known faults</span><small>They only affect the pybullet model, not the real robot.</small></li>
 </ul>
 
-The problem that stopped the project in 2020 was the robot tipping forward when it started to walk. The floor test will show whether the corrected dimensions fix it.
+The problem that stopped the project in 2020 was the robot tipping forward when it started to walk. With the corrected dimensions and the balance tuned it no longer does. The robot weighs 3.05 kg, which leaves its servos little margin: one centimetre of foot position decides between walking and falling.
 
 ## Next step
 
-1. Charge the robot battery and the controller.
-2. Floor test, holding the robot by its handle and taking short steps.
-3. If it leans forward, adjust `com_offset` in `spot_params.yaml`, starting with `-0.02`.
+1. Inspect the front-left leg: it folds further than the other three and steps longer.
+2. Check it against the perpendicular calibration pose and recalibrate that servo if needed.
+3. Find a balance for walking backward.
 
 ## Read more
 
 <div class="cards">
+  <a class="card" href="log/2026-12-11.html"><small>Log · 11 Dec 2026</small><b>First steps on the floor</b><span>Falls in both directions, the weight problem, the settings that made it walk and why it curves right.</span></a>
   <a class="card" href="log/2026-12-10.html"><small>Log · 10 Dec 2026</small><b>Back to the project</b><span>What was on the Pi, which legs it has, the corrected dimensions and the first steps in the air.</span></a>
   <a class="card" href="hardware.html"><small>Reference</small><b>Parts, electronics and wiring</b><span>Printed parts, leg dimensions, power branches and how the Pi talks to the controller board.</span></a>
   <a class="card" href="startup.html"><small>Reference</small><b>How to start it and move it</b><span>With the PS3 controller or straight from the terminal, and where each setting lives.</span></a>
