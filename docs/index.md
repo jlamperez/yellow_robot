@@ -28,6 +28,15 @@ title: Yellow robot
   </div>
 </div>
 
+## How it goes together
+
+<video controls muted playsinline preload="metadata" poster="img/robot-assembly-poster.jpg">
+  <source src="video/robot-assembly.mp4" type="video/mp4">
+  <a href="video/robot-assembly.mp4">Video: the printed parts and servos of the robot coming together</a>
+</video>
+
+*Every printed part and all twelve servos, rendered from the STL files in this repo. The [hardware page](hardware.html) has the exploded views, with the parts of one leg named.*
+
 ## Current status
 
 <ul class="status">

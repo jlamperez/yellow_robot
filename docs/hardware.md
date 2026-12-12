@@ -12,6 +12,46 @@
 
 *The v2 leg parts (left) and v4 leg parts (right), drawn from the STL files in this repo. The robot has the v4 ones.*
 
+## How it goes together
+
+![Render of the complete robot](img/robot-render.jpg)
+
+*The robot as designed, with every cover on: black structure, yellow covers. Rendered from the STL files in this repo. Today the real robot runs without the top, bottom and front covers.*
+
+![Exploded view of the whole robot](img/robot-exploded.jpg)
+
+*Body: a central tray between two side platforms, an inner and an outer plate at each end, and five covers. Each leg bolts to the plates through its hip.*
+
+### One leg
+
+![Exploded view of the front-left leg with part names](img/leg-exploded-labelled.jpg)
+
+<video controls muted playsinline preload="metadata" poster="img/leg-assembly-poster.jpg">
+  <source src="video/leg-assembly.mp4" type="video/mp4">
+  <a href="video/leg-assembly.mp4">Video: the parts of one leg coming together</a>
+</video>
+
+Each leg has three servos, and none of them sits at the knee:
+
+- The **hip servo** lies along the body and swings the whole leg sideways.
+- The **thigh servo** sits across the hip housing; its horn bolts to the inner half of the thigh.
+- The **knee servo** is inside the round housing at the top of the thigh. It turns the shin through a **timing belt** and two pulleys.
+
+A belt that slips a tooth, or a loose pulley, shifts the knee angle without the servo noticing. That makes the belt the first thing to check when one knee moves differently from the others.
+
+Servo numbering, from `calibration_setup.md` and the Teensy firmware:
+
+| Leg | Hip | Thigh | Knee |
+|---|---|---|---|
+| Front left | M01 · `FL_Shoulder` | M02 · `FL_Elbow` | M03 · `FL_Wrist` |
+| Front right | M04 · `FR_Shoulder` | M05 · `FR_Elbow` | M06 · `FR_Wrist` |
+| Back left | M07 · `BL_Shoulder` | M08 · `BL_Elbow` | M09 · `BL_Wrist` |
+| Back right | M10 · `BR_Shoulder` | M11 · `BR_Elbow` | M12 · `BR_Wrist` |
+
+What the renders leave out: screws, brass inserts, bearings and all the electronics. The belt is not a part in the repo; it is drawn from the position of the two pulleys.
+
+The images are generated with Blender by the scripts in [`tools/exploded_view`](https://github.com/jlamperez/yellow_robot/tree/master/tools/exploded_view), which read the STL files and place every part from the robot description used by the simulation.
+
 ## Printed parts
 
 **Body (v2)**
