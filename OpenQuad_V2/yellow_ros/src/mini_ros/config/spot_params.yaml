@@ -21,13 +21,13 @@ hip_y: 0.078
 foot_x: 0.27
 # Stance Width
 # foot_y: 0.195
-foot_y: 0.195
+foot_y: 0.16
 # Stance Height
 # height: 0.3
-height: 0.20
+height: 0.22
 # Adjust for balanced walk
 # com_offset: -0.072
-com_offset: 0.0
+com_offset: -0.01
 
 # Time Step
 dt: 0.001
@@ -40,7 +40,7 @@ SwingPeriod_LIMITS: [0.1, 0.3]
 BaseStepVelocity: 0.01
 
 # Foot Clearance Height
-BaseClearanceHeight: 0.04
+BaseClearanceHeight: 0.025
 ClearanceHeight_LIMITS: [0.0, 0.04]
 
 # Foot Penetration Depth

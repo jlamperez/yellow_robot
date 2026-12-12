@@ -3,7 +3,7 @@ STEPLENGTH_SCALE: 0.05
 # Left Joystick (Push U/D)
 Z_SCALE_CTRL: 0.15
 # Right Joystick (Push U/D L/R) | Left Joystick (Push L/R)
-RPY_SCALE: 0.785
+RPY_SCALE: 0.3
 # Lower Bumpers (Step Velocity [Left Lowers | Right Raises])
 SV_SCALE: 0.05
 # Arrow Pad (U/D for Clearance Height | L/R for Penetration Depth)

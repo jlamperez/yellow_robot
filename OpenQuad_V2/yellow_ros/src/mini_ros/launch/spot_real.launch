@@ -22,6 +22,8 @@
   <param name="scale_angular" value="1.0" type="double"/>
   <param name="button_switch" value="14" type="int"/>
   <param name="button_estop" value="13" type="int"/>
+  <!-- A press held longer than this toggles twice, so keep it well above a normal press -->
+  <param name="debounce_thresh" value="1.0" type="double"/>
 </node>
 
 <!-- Policy Node -->
