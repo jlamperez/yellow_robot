@@ -27,7 +27,12 @@ foot_y: 0.195
 height: 0.22
 # Adjust for balanced walk
 # com_offset: -0.072
-com_offset: -0.04
+com_offset: -0.03
+# Used while stepping forward / backward (body slides between them)
+com_offset_forward: -0.04
+com_offset_backward: -0.02
+# Max change of the offset, m/s
+com_offset_rate: 0.04
 
 # Time Step
 dt: 0.001

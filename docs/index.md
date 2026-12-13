@@ -62,7 +62,7 @@ The problem that stopped the project in 2020 was the robot tipping forward when 
 ## Read more
 
 <div class="cards">
-  <a class="card" href="log/2026-12-13.html"><small>Log · 12–13 Dec 2026</small><b>Broken cables and a forward walk</b><span>Three torn knee cables, a hand calibration flashed into the Teensy, the stance width and the centre of mass that made it walk forward.</span></a>
+  <a class="card" href="log/2026-12-13.html"><small>Log · 12–13 Dec 2026</small><b>Broken cables and a forward walk</b><span>Three torn knee cables, a hand calibration flashed into the Teensy, the stance width and a centre of mass offset that follows the walking direction.</span></a>
   <a class="card" href="log/2026-12-11.html"><small>Log · 11 Dec 2026</small><b>First steps on the floor</b><span>Falls in both directions, the weight problem, the settings that made it walk and why it curves right.</span></a>
   <a class="card" href="log/2026-12-10.html"><small>Log · 10 Dec 2026</small><b>Back to the project</b><span>What was on the Pi, which legs it has, the corrected dimensions and the first steps in the air.</span></a>
   <a class="card" href="hardware.html"><small>Reference</small><b>Parts, electronics and wiring</b><span>Printed parts, leg dimensions, power branches and how the Pi talks to the controller board.</span></a>

@@ -103,6 +103,17 @@ class SpotCommander():
             height=rospy.get_param("height"),
             com_offset=rospy.get_param("com_offset"))
 
+        # Direction-dependent COM offset: the robot needs its body further
+        # forward to walk forward and further back to walk backward.
+        # Falls back to com_offset when the new parameters are not set.
+        self.com_offset_stand = rospy.get_param("com_offset")
+        self.com_offset_forward = rospy.get_param("com_offset_forward",
+                                                  self.com_offset_stand)
+        self.com_offset_backward = rospy.get_param("com_offset_backward",
+                                                   self.com_offset_stand)
+        # Max change of the offset in m/s, so the body slides, not jumps
+        self.com_offset_rate = rospy.get_param("com_offset_rate", 0.04)
+
         self.T_bf0 = self.spot.WorldToFoot
         self.T_bf = copy.deepcopy(self.T_bf0)
 
@@ -317,6 +328,16 @@ class SpotCommander():
 
         # Update Step Period
         self.bzg.Tswing = self.SwingPeriod
+
+        # Slide the COM offset towards the value for the walking direction
+        com_target = self.com_offset_stand
+        if StepLength > 1e-3:
+            com_target = self.com_offset_forward
+        elif StepLength < -1e-3:
+            com_target = self.com_offset_backward
+        com_step = self.com_offset_rate * dt
+        self.spot.com_offset += np.clip(com_target - self.spot.com_offset,
+                                        -com_step, com_step)
 
         # CLIP
         self.ClearanceHeight = np.clip(self.ClearanceHeight,
