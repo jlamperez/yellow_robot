@@ -3,7 +3,7 @@ title: Yellow robot
 ---
 
 <section class="hero">
-  <p class="eyebrow">Project status · 12 December 2026</p>
+  <p class="eyebrow">Project status · 13 December 2026</p>
   <h1>A 3D-printed quadruped, <span>walking again</span> after six years.</h1>
   <p class="lede">Built in 2020 on elpimous's OpenQuad V2 with the spot_mini_mini control software, then left on a shelf when it kept tipping forward. Picked up again in December 2026.</p>
 </section>
@@ -44,10 +44,10 @@ title: Yellow robot
   <li><b>Code on the Pi</b><span class="pill ok">Updated</span><small>Latest version of this repo, with the v4 leg dimensions.</small></li>
   <li><b>Standing up</b><span class="pill ok">Working</span></li>
   <li><b>Walking in the air</b><span class="pill ok">Working</span><small>Trot gait on a stand; the feet sweep backwards, so it moves forward.</small></li>
-  <li><b>Walking forward on the floor</b><span class="pill ok">Working</span><small>About 60 cm in 3 seconds, upright, after tuning height, stance width and balance.</small></li>
-  <li><b>Walking straight</b><span class="pill bad">Curves right</span><small>The front-left leg moves differently from the other three; cause not found yet.</small></li>
-  <li><b>Walking backward</b><span class="pill bad">Nose-dives</span><small>The balance is tuned for going forward only.</small></li>
-  <li><b>PS3 controller</b><span class="pill wait">To retest</span><small>Works, but has not been tried with the new settings.</small></li>
+  <li><b>Walking forward on the floor</b><span class="pill ok">Working</span><small>Across the room, after repairing three torn knee cables and recalibrating every joint.</small></li>
+  <li><b>Walking straight</b><span class="pill wait">Mostly</span><small>Goes fairly straight with a charged battery; a slight drift can come back as the battery runs down.</small></li>
+  <li><b>Walking backward</b><span class="pill ok">Working</span><small>The balance point now moves with the walking direction.</small></li>
+  <li><b>PS3 controller</b><span class="pill wait">Improving</span><small>Drives forward and backward. Turns only to the right, and falls at full forward speed; softer limits are being tested.</small></li>
   <li><b>Simulation (URDF)</b><span class="pill bad">3 known faults</span><small>They only affect the pybullet model, not the real robot.</small></li>
 </ul>
 
