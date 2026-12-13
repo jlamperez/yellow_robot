@@ -299,7 +299,7 @@ void setup()
     FL_Wrist.Initialize(4, wrist_liedown, 0, 0.0, FL, Wrist, 1100, 1660, 0.0, -90.0);
     FR_Wrist.Initialize(7, wrist_liedown, 0, 0.0, FR, Wrist, 1920, 1330, 0.0, -90.0);
     BL_Wrist.Initialize(10, wrist_liedown, 0, 0.0, BL, Wrist, 1200, 1760, 0.0, -90.0);
-    BR_Wrist.Initialize(13, wrist_liedown, 0, 0.0, BR, Wrist, 1891, 1341, 0.0, -90.0);
+    BR_Wrist.Initialize(13, wrist_liedown, 0, 0.0, BR, Wrist, 1854, 1304, 0.0, -90.0);
     // Contact Sensors
     FL_sensor.Initialize(A9, 17);
     FR_sensor.Initialize(A8, 16);
