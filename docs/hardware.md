@@ -37,7 +37,11 @@ Each leg has three servos, and none of them sits at the knee:
 - The **thigh servo** sits across the hip housing; its horn bolts to the inner half of the thigh.
 - The **knee servo** is inside the round housing at the top of the thigh. It turns the shin through a **timing belt** and two pulleys.
 
-A belt that slips a tooth, or a loose pulley, shifts the knee angle without the servo noticing. That makes the belt the first thing to check when one knee moves differently from the others.
+A belt that slips a tooth, or a loose pulley, shifts the knee angle without the servo noticing.
+
+When a knee stops responding, check its cable first. The knee servo turns with the thigh, so its cable flexes at the hip every step. In December 2026 three of the four knee cables were found torn there, and were spliced with longer pieces ([log of 12–13 December](log/2026-12-13.html)).
+
+**The servos have no mechanical end stop.** The DS3218MG turns freely past a full turn; the only limits are in software. Never turn a joint to find its end, by hand or with commands: the cables wind up inside the leg and tear.
 
 Servo numbering, from `calibration_setup.md` and the Teensy firmware:
 
