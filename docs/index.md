@@ -10,11 +10,11 @@ title: Yellow robot
 
 <div class="videos">
   <figure>
-    <video controls muted playsinline preload="metadata" poster="img/floor-walk-home-poster.jpg">
-      <source src="video/floor-walk-home-2026-12-12.mp4" type="video/mp4">
-      <a href="video/floor-walk-home-2026-12-12.mp4">Video: the robot walking forward on the floor</a>
+    <video controls muted playsinline preload="metadata" poster="img/forward-walk-poster-2026-12-13.jpg">
+      <source src="video/forward-walk-front-2026-12-13.mp4" type="video/mp4">
+      <a href="video/forward-walk-front-2026-12-13.mp4">Video: the robot walking forward on the floor</a>
     </video>
-    <figcaption><span class="tag now">December 2026</span><b>Walking on the floor</b>First steps on the ground since 2020: forward and upright, still curving to its right. <a href="log/2026-12-11.html">How it got there</a>.</figcaption>
+    <figcaption><span class="tag now">December 2026</span><b>Walking on the floor</b>Walking forward across the room after repairing three torn knee cables and recalibrating every joint. <a href="log/2026-12-13.html">How it got there</a>.</figcaption>
   </figure>
   <div class="stack">
     <figure>
