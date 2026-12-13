@@ -34,6 +34,8 @@ RPY_SCALE = rospy.get_param("RPY_SCALE")
 SV_SCALE = rospy.get_param("SV_SCALE")
 CHPD_SCALE = rospy.get_param("CHPD_SCALE")
 YAW_SCALE = rospy.get_param("YAW_SCALE")
+# Max forward stick fraction (backward keeps -1.0); the robot falls on its nose at full speed
+FORWARD_MAX = rospy.get_param("FORWARD_MAX", 1.0)
 
 # AGENT PARAMS
 CD_SCALE = rospy.get_param("CD_SCALE")
@@ -249,7 +251,7 @@ class SpotCommander():
                 # Only take 2/3 of lateral step length or it will be too great.
                 StepLength = self.mini_cmd.x_velocity + abs(
                     self.mini_cmd.y_velocity * 0.66)
-                StepLength = np.clip(StepLength, -1.0, 1.0)
+                StepLength = np.clip(StepLength, -1.0, FORWARD_MAX)
                 StepLength *= STEPLENGTH_SCALE
                 # Convert lateral joystick action into poolar coordinates
                 # for lateral movement
