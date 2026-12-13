@@ -282,24 +282,24 @@ void setup()
     // SERVOS: Pin, StandAngle, HomeAngle, Offset, LegType, JointType, min_pwm, max_pwm, min_pwm_angle, max_pwm_angle
     // Shoulders
     double shoulder_liedown = 0.0;
-    FL_Shoulder.Initialize(2, 135 + shoulder_liedown, 135, 0.0, FL, Shoulder, 1530, 1100, 135, 195);
-    FR_Shoulder.Initialize(5, 135 - shoulder_liedown, 135, 0.0, FR, Shoulder, 1530, 1920, 135, 195);
-    BL_Shoulder.Initialize(8, 135 + shoulder_liedown, 135, 0.0, BL, Shoulder, 1530, 1100, 135, 195);
-    BR_Shoulder.Initialize(11, 135 - shoulder_liedown, 135, 0.0, BR, Shoulder, 1500, 1900, 135, 195);
+    FL_Shoulder.Initialize(2, 135 + shoulder_liedown, 135, 0.0, FL, Shoulder, 1430, 1000, 135, 195);
+    FR_Shoulder.Initialize(5, 135 - shoulder_liedown, 135, 0.0, FR, Shoulder, 1521, 1911, 135, 195);
+    BL_Shoulder.Initialize(8, 135 + shoulder_liedown, 135, 0.0, BL, Shoulder, 1549, 1119, 135, 195);
+    BR_Shoulder.Initialize(11, 135 - shoulder_liedown, 135, 0.0, BR, Shoulder, 1504, 1904, 135, 195);
 
     //Elbows
     double elbow_liedown = 90.0;
-    FL_Elbow.Initialize(3, elbow_liedown, 0, 0.0, FL, Elbow, 1530, 2200, 0.0, 90.0);
-    FR_Elbow.Initialize(6, elbow_liedown, 0, 0.0, FR, Elbow, 1500, 850, 0.0, 90.0);
-    BL_Elbow.Initialize(9, elbow_liedown, 0, 0.0, BL, Elbow, 1550, 2230, 0.0, 90.0);
-    BR_Elbow.Initialize(12, elbow_liedown, 0, 0.0, BR, Elbow, 1500, 890, 0.0, 90.0);
+    FL_Elbow.Initialize(3, elbow_liedown, 0, 0.0, FL, Elbow, 1460, 2130, 0.0, 90.0);
+    FR_Elbow.Initialize(6, elbow_liedown, 0, 0.0, FR, Elbow, 1580, 930, 0.0, 90.0);
+    BL_Elbow.Initialize(9, elbow_liedown, 0, 0.0, BL, Elbow, 1600, 2280, 0.0, 90.0);
+    BR_Elbow.Initialize(12, elbow_liedown, 0, 0.0, BR, Elbow, 1348, 738, 0.0, 90.0);
 
     //Wrists
     double wrist_liedown = -160.0;
     FL_Wrist.Initialize(4, wrist_liedown, 0, 0.0, FL, Wrist, 1100, 1660, 0.0, -90.0);
-    FR_Wrist.Initialize(7, wrist_liedown, 0, 0.0, FR, Wrist, 1900, 1310, 0.0, -90.0);
-    BL_Wrist.Initialize(10, wrist_liedown, 0, 0.0, BL, Wrist, 1150, 1710, 0.0, -90.0);
-    BR_Wrist.Initialize(13, wrist_liedown, 0, 0.0, BR, Wrist, 1850, 1300, 0.0, -90.0);
+    FR_Wrist.Initialize(7, wrist_liedown, 0, 0.0, FR, Wrist, 1920, 1330, 0.0, -90.0);
+    BL_Wrist.Initialize(10, wrist_liedown, 0, 0.0, BL, Wrist, 1200, 1760, 0.0, -90.0);
+    BR_Wrist.Initialize(13, wrist_liedown, 0, 0.0, BR, Wrist, 1891, 1341, 0.0, -90.0);
     // Contact Sensors
     FL_sensor.Initialize(A9, 17);
     FR_sensor.Initialize(A8, 16);

@@ -21,13 +21,13 @@ hip_y: 0.078
 foot_x: 0.27
 # Stance Width
 # foot_y: 0.195
-foot_y: 0.16
+foot_y: 0.195
 # Stance Height
 # height: 0.3
 height: 0.22
 # Adjust for balanced walk
 # com_offset: -0.072
-com_offset: -0.01
+com_offset: -0.04
 
 # Time Step
 dt: 0.001
