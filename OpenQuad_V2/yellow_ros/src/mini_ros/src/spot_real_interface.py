@@ -115,6 +115,14 @@ class SpotCommander():
                                                    self.com_offset_stand)
         # Max change of the offset in m/s, so the body slides, not jumps
         self.com_offset_rate = rospy.get_param("com_offset_rate", 0.04)
+        # Body height and tilt follow the stick at a limited speed, so a
+        # fast stick move does not rock the robot
+        self.body_z_rate = rospy.get_param("body_z_rate", 0.03)  # m/s, up
+        self.body_z_rate_down = rospy.get_param("body_z_rate_down",
+                                                self.body_z_rate)  # m/s
+        self.body_rpy_rate = rospy.get_param("body_rpy_rate", 0.4)  # rad/s
+        self.body_pos = np.zeros(3)
+        self.body_orn = np.zeros(3)
 
         self.T_bf0 = self.spot.WorldToFoot
         self.T_bf = copy.deepcopy(self.T_bf0)
@@ -340,6 +348,18 @@ class SpotCommander():
         com_step = self.com_offset_rate * dt
         self.spot.com_offset += np.clip(com_target - self.spot.com_offset,
                                         -com_step, com_step)
+
+        # Move body height and tilt towards the command at a limited speed
+        pos_step = self.body_z_rate * dt
+        orn_step = self.body_rpy_rate * dt
+        down_step = self.body_z_rate_down * dt
+        self.body_pos[:2] += np.clip(pos[:2] - self.body_pos[:2], -pos_step,
+                                     pos_step)
+        self.body_pos[2] += np.clip(pos[2] - self.body_pos[2], -down_step,
+                                    pos_step)
+        self.body_orn += np.clip(orn - self.body_orn, -orn_step, orn_step)
+        pos = self.body_pos.copy()
+        orn = self.body_orn.copy()
 
         # CLIP
         self.ClearanceHeight = np.clip(self.ClearanceHeight,

@@ -51,3 +51,8 @@ ClearanceHeight_LIMITS: [0.0, 0.04]
 # Foot Penetration Depth
 BasePenetrationDepth: 0.005
 PenetrationDepth_LIMITS: [0.0, 0.02]
+
+# Top speed of body height and tilt changes from the pad (stops a fast stick move rocking the robot)
+body_z_rate: 0.06    # m/s, going up
+body_z_rate_down: 0.12  # m/s, going down
+body_rpy_rate: 0.8   # rad/s

@@ -47,7 +47,8 @@ title: Yellow robot
   <li><b>Walking forward on the floor</b><span class="pill ok">Working</span><small>Across the room, after repairing three torn knee cables and recalibrating every joint.</small></li>
   <li><b>Walking straight</b><span class="pill wait">Mostly</span><small>Goes fairly straight with a charged battery; a slight drift can come back as the battery runs down.</small></li>
   <li><b>Walking backward</b><span class="pill ok">Working</span><small>The balance point now moves with the walking direction.</small></li>
-  <li><b>PS3 controller</b><span class="pill wait">Improving</span><small>Drives forward and backward. Turns only to the right, and falls at full forward speed; softer limits are being tested.</small></li>
+  <li><b>PS3 controller</b><span class="pill ok">Working</span><small>Drives forward and backward, tilts and raises the body smoothly. Keep forward speed moderate.</small></li>
+  <li><b>Turning</b><span class="pill bad">Not working</span><small>The turn command is far too small at this loop rate; a larger one made the feet slip in place. <a href="log/2026-12-15.html">Details</a>.</small></li>
   <li><b>Simulation (URDF)</b><span class="pill bad">3 known faults</span><small>They only affect the pybullet model, not the real robot.</small></li>
 </ul>
 
@@ -62,6 +63,7 @@ The problem that stopped the project in 2020 was the robot tipping forward when 
 ## Read more
 
 <div class="cards">
+  <a class="card" href="log/2026-12-15.html"><small>Log · 15 Dec 2026</small><b>Driving with the controller</b><span>Smooth body tilt and height, why turning does not work, and the end of the ROS Melodic version.</span></a>
   <a class="card" href="log/2026-12-13.html"><small>Log · 12–13 Dec 2026</small><b>Broken cables and a forward walk</b><span>Three torn knee cables, a hand calibration flashed into the Teensy, the stance width and a centre of mass offset that follows the walking direction.</span></a>
   <a class="card" href="log/2026-12-11.html"><small>Log · 11 Dec 2026</small><b>First steps on the floor</b><span>Falls in both directions, the weight problem, the settings that made it walk and why it curves right.</span></a>
   <a class="card" href="log/2026-12-10.html"><small>Log · 10 Dec 2026</small><b>Back to the project</b><span>What was on the Pi, which legs it has, the corrected dimensions and the first steps in the air.</span></a>
