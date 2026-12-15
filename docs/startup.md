@@ -31,10 +31,10 @@ roslaunch mini_ros spot_real.launch
 
 ## Without a controller
 
-The Pi has a launch file that starts only the link to the Teensy and the robot node:
+A launch file starts only the link to the Teensy and the robot node:
 
 ```
-roslaunch ~/prueba/sin_mando.launch
+roslaunch mini_ros spot_no_joy.launch
 ```
 
 That leaves the robot standing. To walk forward at 30 % for 10 seconds and then stop:
@@ -45,6 +45,25 @@ timeout -s INT 3 rostopic pub -r 20 /mini_cmd mini_ros/MiniCmd "{motion: Stop, m
 ```
 
 **Always send the stop command.** If the walk command is simply cut off, the robot keeps walking. Without a controller there is no emergency button: the real stop is unplugging the battery.
+
+[`tools/pi/walk.py`](https://github.com/jlamperez/yellow_robot/tree/master/tools/pi) does the same in one command, always ends with the stop, and logs every joint angle:
+
+```
+python2 walk.py 0.3 0 10 forward.txt
+```
+
+## Trying a calibration change without flashing
+
+`spot_no_joy_offsets.launch` makes the robot node publish to `spot/joints_raw`. [`tools/pi/joint_offsets.py`](https://github.com/jlamperez/yellow_robot/tree/master/tools/pi) relays it to `spot/joints`, adding the offset in degrees set for each joint in its `OFFSETS` table:
+
+```
+roslaunch mini_ros spot_no_joy_offsets.launch
+python2 joint_offsets.py
+```
+
+Edit the table, restart `joint_offsets.py`, look at the leg. When a value is right, fold it into the Teensy table in `main.cpp`, flash, and set it back to 0.
+
+`tools/pi/pose.py <shoulder> <elbow> <knee>` stops the robot node and moves all four legs slowly to one pose, for checking joints on the stand.
 
 ## Shutting down
 

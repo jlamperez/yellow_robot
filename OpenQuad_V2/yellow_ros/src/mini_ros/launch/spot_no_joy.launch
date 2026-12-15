@@ -1,0 +1,12 @@
+<!-- Robot without the controller: the robot node and the Teensy link only. Drive it with tools/pi/walk.py or rostopic pub on /mini_cmd. -->
+<launch>
+<param name="agent_num" value="0" />
+<rosparam command="load" file="$(find mini_ros)/config/spot_params.yaml" />
+<rosparam command="load" file="$(find mini_ros)/config/policy_params.yaml" />
+<rosparam command="load" file="$(find mini_ros)/config/joy_params.yaml" />
+<node name="spot_real" pkg="mini_ros" type="spot_real_interface.py" output="screen"/>
+<node pkg="rosserial_python" type="serial_node.py" name="serial_node" output="screen">
+  <param name="port" value="/dev/ttyS0"/>
+  <param name="baud" value="500000"/>
+</node>
+</launch>

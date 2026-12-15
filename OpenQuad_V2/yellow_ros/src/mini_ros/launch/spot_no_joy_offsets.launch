@@ -1,0 +1,12 @@
+<!-- As spot_no_joy.launch, but the robot node publishes to spot/joints_raw; run tools/pi/joint_offsets.py to add per-joint offsets before they reach the Teensy. -->
+<launch>
+<param name="agent_num" value="0" />
+<rosparam command="load" file="$(find mini_ros)/config/spot_params.yaml" />
+<rosparam command="load" file="$(find mini_ros)/config/policy_params.yaml" />
+<rosparam command="load" file="$(find mini_ros)/config/joy_params.yaml" />
+<node name="spot_real" pkg="mini_ros" type="spot_real_interface.py" output="screen"><remap from="spot/joints" to="spot/joints_raw"/></node>
+<node pkg="rosserial_python" type="serial_node.py" name="serial_node" output="screen">
+  <param name="port" value="/dev/ttyS0"/>
+  <param name="baud" value="500000"/>
+</node>
+</launch>
