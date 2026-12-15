@@ -3,7 +3,7 @@ title: Yellow robot
 ---
 
 <section class="hero">
-  <p class="eyebrow">Project status · 13 December 2026</p>
+  <p class="eyebrow">Project status · 15 December 2026</p>
   <h1>A 3D-printed quadruped, <span>walking again</span> after six years.</h1>
   <p class="lede">Built in 2020 on elpimous's OpenQuad V2 with the spot_mini_mini control software, then left on a shelf when it kept tipping forward. Picked up again in December 2026.</p>
 </section>
@@ -26,6 +26,20 @@ title: Yellow robot
       <figcaption><span class="tag">The robot today</span><b>OpenQuad v2 body, v4 legs</b>Raspberry Pi 3, a Teensy and twelve servos. <a href="hardware.html">Parts and wiring</a>.</figcaption>
     </figure>
   </div>
+</div>
+
+<div class="videos pair">
+  <figure>
+    <iframe src="https://www.youtube-nocookie.com/embed/077oHuTYNhI" title="Yellow robot walking again, December 2026" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <figcaption><span class="tag now">December 2026</span><b>Walking again</b>Forward and backward on the floor, from the front and the side. <a href="https://www.youtube.com/watch?v=077oHuTYNhI">Watch on YouTube</a>.</figcaption>
+  </figure>
+  <figure>
+    <video controls muted playsinline preload="metadata" poster="img/body-moves-poster-2026-12-15.jpg">
+      <source src="video/body-moves-2026-12-15.mp4" type="video/mp4">
+      <a href="video/body-moves-2026-12-15.mp4">Video: the robot tilting, lowering and raising its body, driven with the PS3 controller</a>
+    </video>
+    <figcaption><span class="tag now">December 2026</span><b>Driven with the controller</b>Tilting, lowering and raising the body from the PS3 pad, with smoothed moves. <a href="log/2026-12-15.html">Log</a>.</figcaption>
+  </figure>
 </div>
 
 ## How it goes together

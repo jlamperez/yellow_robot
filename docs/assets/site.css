@@ -106,6 +106,8 @@ nav a.gh { border: 1px solid var(--line); }
 .videos video { aspect-ratio: 8 / 9; object-fit: contain; }
 .videos iframe { aspect-ratio: 16 / 9; height: auto; }
 .stack { display: grid; gap: 18px; }
+.videos.pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 0; }
+.videos.pair video { aspect-ratio: 16 / 9; }
 .videos img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 62%; border: 0; }
 .videos figcaption { padding: 12px 6px 0; font-size: 0.93rem; color: var(--muted); }
 .videos figcaption b { display: block; color: var(--text); font-size: 1rem; margin-bottom: 2px; }
